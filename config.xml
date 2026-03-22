@@ -1,0 +1,12 @@
+<ie>
+    <plugins>
+        <plugin name="CPU" location="/absolute/path/to/libopenvino_intel_cpu_plugin.so">
+            <properties>
+                <property key="SOME_PROPERTY" value="some_value"/>
+            </properties>
+            <extensions>
+                <extension location="/absolute/path/to/my_extension.so"/>
+            </extensions>
+        </plugin>
+    </plugins>
+</ie>

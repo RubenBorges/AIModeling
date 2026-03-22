@@ -1,0 +1,2 @@
+-I/home/boopy/aurgit/kfr/install/include
+-std=c++2c

@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/boopy/Projects/sampleProject/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

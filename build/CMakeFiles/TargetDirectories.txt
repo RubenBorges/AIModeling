@@ -1,0 +1,3 @@
+/home/boopy/Projects/sampleProject/build/CMakeFiles/YOLOv26_OpenVINO.dir
+/home/boopy/Projects/sampleProject/build/CMakeFiles/edit_cache.dir
+/home/boopy/Projects/sampleProject/build/CMakeFiles/rebuild_cache.dir

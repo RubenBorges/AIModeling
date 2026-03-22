@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/boopy/Projects/sampleProject/build",
+  "command": "/usr/bin/clang++ -DOV_THREAD=OV_THREAD_TBB_ADAPTIVE -D_GLIBCXX_USE_CXX11_ABI=1 -isystem /usr/include/opencv4 -std=gnu++26 -Wno-error=deprecated-declarations -o CMakeFiles/YOLOv26_OpenVINO.dir/yl26.cpp.o -c /home/boopy/Projects/sampleProject/yl26.cpp",
+  "file": "/home/boopy/Projects/sampleProject/yl26.cpp",
+  "output": "/home/boopy/Projects/sampleProject/build/CMakeFiles/YOLOv26_OpenVINO.dir/yl26.cpp.o"
+}
+]
