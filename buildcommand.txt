@@ -1,0 +1,37 @@
+Root helper scripts
+===================
+
+Build the project
+-----------------
+./build.sh
+
+Optional environment overrides:
+BUILD_TYPE=Debug ./build.sh
+BUILD_DIR=$PWD/build-release ./build.sh
+BUILD_JOBS=8 ./build.sh
+
+Pass extra CMake configure flags through to CMake:
+./build.sh -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+Run the project
+---------------
+./run.sh
+
+Pass command-line arguments through to the executable:
+./run.sh arg1 arg2
+
+Optional environment overrides:
+BUILD_DIR=$PWD/build ./run.sh
+EXECUTABLE_NAME=YOLOv26_OpenVINO ./run.sh
+AUTO_BUILD=0 ./run.sh
+
+Clean compiled targets but keep the build directory
+---------------------------------------------------
+./clean.sh
+
+Optional environment override:
+BUILD_DIR=$PWD/build ./clean.sh
+
+Hard clean generated build artifacts
+-----------------------------------
+./hardclean.sh

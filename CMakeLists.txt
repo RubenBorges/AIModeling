@@ -21,7 +21,7 @@ find_package(OpenVINO REQUIRED)# COMPONENTS Runtime PATHS "${OpenVINO_DIR_PY}")
 # Instead of find_package(OpenCV REQUIRED)
 # Explicitly list only the modules you actually need for YOLO
 find_package(OpenCV REQUIRED COMPONENTS core imgproc highgui videoio dnn)
-set(PROJECT_SOURCES yl26.cpp)
+set(PROJECT_SOURCES yl26.cpp DirectoryCrawler.cpp DirectoryCrawler.hpp)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 

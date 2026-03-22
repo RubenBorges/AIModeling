@@ -1,15 +1,25 @@
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #include <vector>
+#include "DirectoryCrawler.hpp"
 #include <openvino/openvino.hpp>
 #include <opencv2/opencv.hpp>
 
 // Use the absolute paths you provided
 const std::string model_path{"/home/boopy/intel/yolo26n_openvino_model/yolo26n.xml"};
-const std::string image_path{"/home/boopy/Projects/sampleProject/input.jpg"};
+const std::string image_path[]={"/home/boopy/Projects/sampleProject/input/input.jpg",
+                              "/home/boopy/Projects/sampleProject/input/input2.jpg",
+                              "/home/boopy/Projects/sampleProject/input/input3.jpg",
+                              "/home/boopy/Projects/sampleProject/input/input4.jpg"};
+                            //  "/home/boopy/Projects/sampleProject/input/input5.jpg",};
 
 int main() {
-    try {
+    int increment = 0;
+ DirectoryCrawler crawler("/home/boopy/Projects/sampleProject/input/");
+ std::vector<std::string> entries;
+ entries.reserve(100); // Reserve space for 100 entries to avoid multiple reallocations
+ if (crawler.crawlAbsolute(entries) == EXIT_FAILURE) return EXIT_FAILURE;
         ov::Core core;
         
         // 1. Load Model
@@ -19,10 +29,12 @@ int main() {
         auto compiled_model = core.compile_model(model, "CPU");
         auto infer_request = compiled_model.create_infer_request();
 
+
+for ( auto& entry : entries) {
         // 3. Prepare image with error checking
-        cv::Mat frame = cv::imread(image_path);
+        cv::Mat frame = cv::imread(entry);
         if (frame.empty()) {
-            std::cerr << "ERROR: Could not read image at: " << image_path << std::endl;
+            std::cerr << "ERROR: Could not read image at: " << entry << std::endl;
             return -1;
         }
 
@@ -75,19 +87,14 @@ int main() {
         }
 
         std::cout << "Detected " << detection_count << " objects." << std::endl;
-
+std::string output_name = "output_result_" + std::to_string(increment++) + ".jpg";
         // 7. Save and Display
-        cv::imwrite("output_result.jpg", frame);
-        std::cout << "Result saved as output_result.jpg" << std::endl;
+        cv::imwrite(output_name, frame);
+        std::cout << "Result saved as " << output_name << std::endl;
         
         // Only try to show window if you have a display environment active
         // cv::imshow("YOLOv26 Detections", frame);
         // cv::waitKey(0);
-
-    } catch (const std::exception& ex) {
-        std::cerr << "Exception occurred: " << ex.what() << std::endl;
-        return -1;
     }
-
     return 0;
 }

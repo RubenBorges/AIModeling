@@ -55,6 +55,17 @@ build CMakeFiles/YOLOv26_OpenVINO.dir/yl26.cpp.o: CXX_COMPILER__YOLOv26_OpenVINO
   TARGET_PDB = YOLOv26_OpenVINO.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/YOLOv26_OpenVINO.dir
 
+build CMakeFiles/YOLOv26_OpenVINO.dir/DirectoryCrawler.cpp.o: CXX_COMPILER__YOLOv26_OpenVINO_unscanned_ /home/boopy/Projects/sampleProject/DirectoryCrawler.cpp || cmake_object_order_depends_target_YOLOv26_OpenVINO
+  DEFINES = -DOV_THREAD=OV_THREAD_TBB_ADAPTIVE -D_GLIBCXX_USE_CXX11_ABI=1
+  DEP_FILE = CMakeFiles/YOLOv26_OpenVINO.dir/DirectoryCrawler.cpp.o.d
+  FLAGS = -std=gnu++26 -Wno-error=deprecated-declarations
+  INCLUDES = -isystem /usr/include/opencv4
+  OBJECT_DIR = CMakeFiles/YOLOv26_OpenVINO.dir
+  OBJECT_FILE_DIR = CMakeFiles/YOLOv26_OpenVINO.dir
+  TARGET_COMPILE_PDB = CMakeFiles/YOLOv26_OpenVINO.dir/
+  TARGET_PDB = YOLOv26_OpenVINO.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/YOLOv26_OpenVINO.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target YOLOv26_OpenVINO
@@ -63,7 +74,7 @@ build CMakeFiles/YOLOv26_OpenVINO.dir/yl26.cpp.o: CXX_COMPILER__YOLOv26_OpenVINO
 #############################################
 # Link the executable YOLOv26_OpenVINO
 
-build YOLOv26_OpenVINO: CXX_EXECUTABLE_LINKER__YOLOv26_OpenVINO_ CMakeFiles/YOLOv26_OpenVINO.dir/yl26.cpp.o | /usr/lib/libopenvino.so.2026.0.0 /usr/lib/libopencv_highgui.so.4.13.0 /usr/lib/libopencv_videoio.so.4.13.0 /usr/lib/libopencv_dnn.so.4.13.0 /usr/lib/libopencv_imgcodecs.so.4.13.0 /usr/lib/libopencv_imgproc.so.4.13.0 /usr/lib/libopencv_core.so.4.13.0
+build YOLOv26_OpenVINO: CXX_EXECUTABLE_LINKER__YOLOv26_OpenVINO_ CMakeFiles/YOLOv26_OpenVINO.dir/yl26.cpp.o CMakeFiles/YOLOv26_OpenVINO.dir/DirectoryCrawler.cpp.o | /usr/lib/libopenvino.so.2026.0.0 /usr/lib/libopencv_highgui.so.4.13.0 /usr/lib/libopencv_videoio.so.4.13.0 /usr/lib/libopencv_dnn.so.4.13.0 /usr/lib/libopencv_imgcodecs.so.4.13.0 /usr/lib/libopencv_imgproc.so.4.13.0 /usr/lib/libopencv_core.so.4.13.0
   DEP_FILE = CMakeFiles/YOLOv26_OpenVINO.dir/link.d
   LINK_FLAGS = -Xlinker --dependency-file=CMakeFiles/YOLOv26_OpenVINO.dir/link.d
   LINK_LIBRARIES = /usr/lib/libopenvino.so.2026.0.0  /usr/lib/libopencv_highgui.so.4.13.0  /usr/lib/libopencv_videoio.so.4.13.0  /usr/lib/libopencv_dnn.so.4.13.0  /usr/lib/libopencv_imgcodecs.so.4.13.0  /usr/lib/libopencv_imgproc.so.4.13.0  /usr/lib/libopencv_core.so.4.13.0
